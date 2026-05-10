@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إقفال العهد - شركة الاكتمال السعودية المحدودة</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Intro -->
+    <div id="intro-page" class="center">
+
+        <div class="box">
+
+            <h1>شركة الاكتمال السعودية</h1>
+
+            <h2>نظام إقفال العهد والمصاريف</h2>
+
+            <p class="intro-text">
+                حفظ تلقائي + نسخ احتياطية
+            </p>
+
+            <button class="btn" onclick="goToLogin()">
+                دخول النظام →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Login -->
+    <div id="login-page" class="center">
+
+        <div class="box">
+
+            <h1>تسجيل الدخول</h1>
+
+            <input type="text"
+                id="username"
+                placeholder="admin">
+
+            <input type="password"
+                id="password"
+                placeholder="1234">
+
+            <button class="btn" onclick="login()">
+                دخول
+            </button>
+
+            <button class="back-btn"
+                onclick="backToIntro()">
+
+                ← رجوع
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Main System -->
+    <div id="main-system">
+
+        <!-- Navbar -->
+        <nav class="navbar no-print">
+
+            <div class="nav-container">
+
+                <div class="logo">
+                    📋 إقفال العهد
+                </div>
+
+                <div class="nav-actions">
+
+                    <button class="btn btn-green btn-small"
+                        onclick="addRow()">
+
+                        + بند
+                    </button>
+
+                    <button class="btn btn-purple btn-small"
+                        onclick="saveBackup()">
+
+                        💾 حفظ نسخة
+                    </button>
+
+                    <button class="btn btn-blue btn-small"
+                        onclick="document.getElementById('fileInput').click()">
+
+                        📂 استرجاع
+                    </button>
+
+                    <input type="file"
+                        id="fileInput"
+                        accept=".json"
+                        style="display:none"
+                        onchange="loadBackup(event)">
+
+                    <button class="btn btn-orange btn-small"
+                        onclick="exportPDF()">
+
+                        📄 PDF
+                    </button>
+
+                    <button class="btn btn-green btn-small"
+                        onclick="exportExcel()">
+
+                        📊 Excel
+                    </button>
+
+                    <button class="btn btn-blue btn-small"
+                        onclick="window.print()">
+
+                        🖨️ طباعة
+                    </button>
+
+                    <button class="btn btn-red btn-small"
+                        onclick="clearAll()">
+
+                        🗑️ مسح الكل
+                    </button>
+
+                    <div class="logout"
+                        onclick="logout()">
+
+                        خروج
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Content -->
+        <div class="container"
+            id="printArea">
+
+            <div class="card">
+
+                <h3 class="title">
+                    إقفال عهدة مشتريات ومصاريف خلال أعمال موسم حج 1447هـ
+                </h3>
+
+                <!-- Header -->
+                <div class="header-info">
+
+                    <div class="info-box">
+
+                        <label>
+                            الموظف / العهدة باسم
+                        </label>
+
+                        <input type="text"
+                            id="empName"
+                            placeholder="اسم الموظف"
+                            oninput="autoSave()">
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <label>
+                            تاريخ إقفال العهدة
+                        </label>
+
+                        <input type="date"
+                            id="closeDate"
+                            onchange="autoSave()">
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <label>
+                            رقم العهدة
+                        </label>
+
+                        <input type="text"
+                            id="ohdaNum"
+                            placeholder="رقم العهدة"
+                            oninput="autoSave()">
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <label>
+                            المبلغ المستلم
+                        </label>
+
+                        <input type="number"
+                            id="receivedAmount"
+                            placeholder="0.00"
+                            oninput="calcTotals(); autoSave()">
+
+                    </div>
+
+                </div>
+
+                <!-- Table -->
+                <div class="table-wrapper">
+
+                    <table id="expenseTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th rowspan="2"
+                                    style="width:40px;">
+
+                                    م
+                                </th>
+
+                                <th rowspan="2">
+                                    البيان
+                                </th>
+
+                                <th colspan="3">
+                                    وصف النفقة
+                                </th>
+
+                                <th rowspan="2">
+                                    ملاحظات
+                                </th>
+
+                                <th rowspan="2"
+                                    class="no-print"
+                                    style="width:80px;">
+
+                                    إجراء
+                                </th>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+                                    قبل الضريبة
+                                </th>
+
+                                <th>
+                                    VAT 15%
+                                </th>
+
+                                <th>
+                                    شامل الضريبة
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="expenseBody"></tbody>
+
+                        <tfoot>
+
+                            <tr class="total-row">
+
+                                <td colspan="2">
+                                    الإجمالي
+                                </td>
+
+                                <td id="totalBefore">
+                                    0.00
+                                </td>
+
+                                <td id="totalVAT">
+                                    0.00
+                                </td>
+
+                                <td id="totalAfter">
+                                    0.00
+                                </td>
+
+                                <td></td>
+
+                                <td class="no-print"></td>
+
+                            </tr>
+
+                            <tr class="total-row">
+
+                                <td colspan="4">
+                                    المبلغ المستلم
+                                </td>
+
+                                <td id="receivedTotal">
+                                    0.00
+                                </td>
+
+                                <td colspan="2"></td>
+
+                            </tr>
+
+                            <tr class="total-row">
+
+                                <td colspan="4">
+                                    المتبقي / العجز
+                                </td>
+
+                                <td id="remaining">
+                                    0.00
+                                </td>
+
+                                <td colspan="2"></td>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <!-- Signatures -->
+                <div class="sign-box">
+
+                    <div>
+
+                        <strong>
+                            الإعداد
+                        </strong>
+
+                        <br><br>
+
+                        الاسم /..................
+                        <br>
+
+                        التوقيع /..................
+                        <br>
+
+                        التاريخ /..................
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            المراجعة
+                        </strong>
+
+                        <br><br>
+
+                        الاسم /..................
+                        <br>
+
+                        التوقيع /..................
+                        <br>
+
+                        التاريخ /..................
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            الاعتماد
+                        </strong>
+
+                        <br><br>
+
+                        الاسم /..................
+                        <br>
+
+                        التوقيع /..................
+                        <br>
+
+                        التاريخ /..................
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer no-print">
+
+            تصميم: معتصم الرعيني © 2026 | الحفظ التلقائي مفعل ✓
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

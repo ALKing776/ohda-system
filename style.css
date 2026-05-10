@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal';
+    background: #0f172a;
+    color: white;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.box {
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+.box h1 {
+    color: #3b82f6;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.box h2 {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.intro-text {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-family: 'Tajawal';
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    outline: none;
+    font-family: 'Tajawal';
+}
+
+#login-page {
+    display: none;
+}
+
+#main-system {
+    display: none;
+}
+
+.navbar {
+    background: #1e293b;
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    color: #3b82f6;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+    margin-bottom: 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #3b82f6;
+}
+
+.header-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-box label {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+th {
+    background: #0f172a;
+    color: #3b82f6;
+    font-size: 0.9rem;
+}
+
+td input {
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    margin: 2px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Tajawal';
+    font-weight: 700;
+}
+
+.btn-green {
+    background: #10b981;
+    color: white;
+}
+
+.btn-red {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-orange {
+    background: #f59e0b;
+    color: #000;
+}
+
+.btn-blue {
+    background: #22d3ee;
+    color: #000;
+}
+
+.btn-purple {
+    background: #8b5cf6;
+    color: white;
+}
+
+.total-row {
+    background: #0f172a;
+    font-weight: 700;
+}
+
+.total-row td {
+    color: #3b82f6;
+}
+
+.sign-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.sign-box div {
+    border-top: 1px solid #334155;
+    padding-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+    border-top: 1px solid #334155;
+    margin-top: 40px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .no-print {
+        display: none;
+    }
+}
